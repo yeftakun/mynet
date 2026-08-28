@@ -21,15 +21,16 @@
 
   --menu-bg: #f1f1ed;
 
-  --shadow:
-    0 10px 30px
-    rgba(40, 40, 40, 0.07);
+  --shadow: 0 10px 30px rgba(40, 40, 40, 0.07);
+  --menu-shadow: 0 14px 35px rgba(0, 0, 0, 0.14);
 
-  --menu-shadow:
-    0 14px 35px
-    rgba(0, 0, 0, 0.14);
+  /* Decorative atmosphere */
+  --glow-top: rgba(120, 130, 190, 0.055);
+  --glow-bottom: rgba(180, 170, 150, 0.05);
+  --avatar-halo: rgba(101, 116, 217, 0.04);
+  --card-sheen: rgba(101, 116, 217, 0.035);
+  --noise-opacity: 0.018;
 }
-
 
 html[data-theme="dark"] {
   --bg: #1b1c1e;
@@ -39,7 +40,7 @@ html[data-theme="dark"] {
 
   --text: #e7e7e3;
   --muted: #a0a09a;
-  --link-text: rgba(238, 238, 234, 0.90);
+  --link-text: rgba(238, 238, 234, 0.9);
 
   --border: rgba(255, 255, 255, 0.075);
   --card-border: rgba(255, 255, 255, 0.055);
@@ -50,18 +51,19 @@ html[data-theme="dark"] {
 
   --menu-bg: #292a2d;
 
-  --shadow:
-    0 12px 34px
-    rgba(0, 0, 0, 0.20);
+  --shadow: 0 12px 34px rgba(0, 0, 0, 0.2);
+  --menu-shadow: 0 14px 35px rgba(0, 0, 0, 0.28);
 
-  --menu-shadow:
-    0 14px 35px
-    rgba(0, 0, 0, 0.28);
+  /* Decorative atmosphere */
+  --glow-top: rgba(120, 132, 220, 0.07);
+  --glow-bottom: rgba(80, 90, 150, 0.035);
+  --avatar-halo: rgba(130, 144, 232, 0.055);
+  --card-sheen: rgba(130, 144, 232, 0.035);
 }
 
 
 /* =========================================================
-   RESET
+   RESET / BASE
 ========================================================= */
 
 *,
@@ -70,26 +72,29 @@ html[data-theme="dark"] {
   box-sizing: border-box;
 }
 
-
-html,
-body {
-  min-height: 100%;
-}
-
-
 html {
+  min-height: 100%;
   -webkit-text-size-adjust: 100%;
 }
 
-
 body {
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
+
+  position: relative;
+  isolation: isolate;
 
   background:
     radial-gradient(
-      circle at top,
-      rgba(108, 120, 210, 0.055),
-      transparent 30%
+      circle at 50% -5%,
+      var(--glow-top),
+      transparent 32%
+    ),
+    radial-gradient(
+      circle at 50% 100%,
+      var(--glow-bottom),
+      transparent 38%
     ),
     var(--bg);
 
@@ -107,16 +112,31 @@ body {
     color 0.3s ease;
 }
 
+/* Subtle texture above the background, below all content */
+body::before {
+  content: "";
+
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+
+  pointer-events: none;
+
+  opacity: var(--noise-opacity);
+
+  background-image:
+    url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.7'/%3E%3C/svg%3E");
+}
 
 a {
   color: inherit;
   text-decoration: none;
 }
 
-
 button {
   font: inherit;
   color: inherit;
+  -webkit-tap-highlight-color: transparent;
 }
 
 
@@ -125,17 +145,12 @@ button {
 ========================================================= */
 
 .page {
-  width: min(
-    calc(100% - 30px),
-    560px
-  );
+  position: relative;
+  z-index: 1;
 
+  width: min(calc(100% - 30px), 560px);
   margin: 0 auto;
-
-  padding:
-    28px
-    0
-    44px;
+  padding: 28px 0 44px;
 }
 
 
@@ -144,28 +159,19 @@ button {
 ========================================================= */
 
 .topbar {
-  width:
-    calc(100% - 24px);
+  width: calc(100% - 24px);
 
   display: flex;
   align-items: center;
   justify-content: space-between;
 
-  margin:
-    0 auto 24px;
+  margin: 0 auto 24px;
 
   opacity: 0;
+  transform: translateY(-8px);
 
-  transform:
-    translateY(-8px);
-
-  animation:
-    enter
-    0.55s
-    ease
-    forwards;
+  animation: enter 0.55s ease forwards;
 }
-
 
 .icon-button {
   width: 40px;
@@ -176,20 +182,13 @@ button {
 
   padding: 0;
 
-  border:
-    1px solid
-    var(--border);
-
+  border: 1px solid var(--border);
   border-radius: 14px;
 
-  background:
-    var(--panel);
+  background: var(--panel);
 
-  backdrop-filter:
-    blur(12px);
-
-  -webkit-backdrop-filter:
-    blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 
   cursor: pointer;
 
@@ -199,39 +198,29 @@ button {
     border-color 0.2s ease;
 }
 
-
 .icon-button:hover {
-  background:
-    var(--panel-hover);
-
-  transform:
-    translateY(-2px);
+  background: var(--panel-hover);
+  transform: translateY(-2px);
 }
-
 
 .icon-button:active {
-  transform:
-    scale(0.96);
+  transform: scale(0.96);
 }
 
+.icon-button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
 
 .icon-button svg {
   width: 18px;
   height: 18px;
 
   fill: none;
-
-  stroke:
-    currentColor;
-
-  stroke-width:
-    1.7;
-
-  stroke-linecap:
-    round;
-
-  stroke-linejoin:
-    round;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 
@@ -245,104 +234,85 @@ button {
   text-align: center;
 
   opacity: 0;
+  transform: translateY(10px);
 
-  transform:
-    translateY(10px);
-
-  animation:
-    enter
-    0.6s
-    0.08s
-    ease
-    forwards;
+  animation: enter 0.6s 0.08s ease forwards;
 }
-
 
 .avatar {
   width: 88px;
   height: 88px;
 
   display: block;
-
-  margin:
-    0 auto 18px;
+  margin: 0 auto 18px;
 
   object-fit: cover;
 
-  border:
-    1px solid
-    var(--card-border);
-
-  border-radius:
-    50%;
+  border: 1px solid var(--card-border);
+  border-radius: 50%;
 
   box-shadow:
+    0 0 0 5px var(--avatar-halo),
     var(--shadow);
 }
-
 
 .profile h1 {
   margin: 0;
 
   font-size: 22px;
   font-weight: 650;
-
-  letter-spacing:
-    -0.025em;
+  letter-spacing: -0.025em;
 }
-
 
 .tags {
-  margin:
-    10px
-    0
-    0;
+  margin: 10px 0 0;
 
-  color:
-    var(--muted);
-
-  font-size:
-    12px;
+  color: var(--muted);
+  font-size: 12px;
 }
-
 
 .tags span {
-  margin:
-    0 6px;
-
-  color:
-    var(--accent);
+  margin: 0 6px;
+  color: var(--accent);
 }
-
 
 .bio {
-  margin:
-    8px
-    0
-    0;
+  margin: 8px 0 0;
 
-  color:
-    var(--text);
-
-  opacity:
-    0.82;
-
-  font-size:
-    12px;
+  color: var(--text);
+  opacity: 0.82;
+  font-size: 12px;
 }
 
-
 .bio-sub {
-  margin:
-    4px
-    0
-    0;
+  margin: 4px 0 0;
 
-  color:
-    var(--muted);
+  color: var(--muted);
+  font-size: 11px;
+}
 
-  font-size:
-    11px;
+.profile-divider {
+  width: 400px;
+  height: 1px;
+
+  margin: 20px auto 0;
+
+  border-radius: 999px;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--accent) 30%,
+      var(--accent) 70%,
+      transparent 100%
+    );
+
+  opacity: 0.65;
+
+  box-shadow:
+    0 0 10px
+    var(--accent-soft);
 }
 
 
@@ -352,58 +322,37 @@ button {
 
 .links {
   display: grid;
-
   gap: 10px;
 }
 
-
 .link-card {
   position: relative;
-
   z-index: 1;
 
   min-height: 68px;
 
   display: grid;
-
-  grid-template-columns:
-    52px
-    1fr
-    52px;
-
+  grid-template-columns: 52px 1fr 52px;
   align-items: center;
 
-  padding:
-    0 12px;
+  padding: 0 12px;
 
-  border:
-    1px solid
-    var(--card-border);
+  overflow: visible;
 
-  border-radius:
-    8px;
+  border: 1px solid var(--card-border);
+  border-radius: 8px;
 
-  background:
-    var(--panel);
+  background: var(--panel);
 
-  backdrop-filter:
-    blur(12px);
-
-  -webkit-backdrop-filter:
-    blur(12px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
 
   cursor: pointer;
 
   opacity: 0;
+  transform: translateY(12px);
 
-  transform:
-    translateY(12px);
-
-  animation:
-    enter
-    0.5s
-    ease
-    forwards;
+  animation: enter 0.5s ease forwards;
 
   transition:
     background 0.2s ease,
@@ -412,81 +361,53 @@ button {
     box-shadow 0.2s ease;
 }
 
+/* Subtle card sheen */
+.link-card::after {
+  content: "";
 
-/* Card dengan menu terbuka berada di atas card lain */
+  position: absolute;
+  inset: 0;
 
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  opacity: 0;
+
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--card-sheen),
+      transparent
+    );
+
+  transition: opacity 0.2s ease;
+}
+
+/* Keep an opened menu above neighboring cards */
 .link-card:has(.link-menu.open) {
   z-index: 100;
 }
 
-
-/* Entrance animation */
-
-.link-card:nth-child(1) {
-  animation-delay: 0.12s;
-}
-
-.link-card:nth-child(2) {
-  animation-delay: 0.16s;
-}
-
-.link-card:nth-child(3) {
-  animation-delay: 0.20s;
-}
-
-.link-card:nth-child(4) {
-  animation-delay: 0.24s;
-}
-
-.link-card:nth-child(5) {
-  animation-delay: 0.28s;
-}
-
-.link-card:nth-child(6) {
-  animation-delay: 0.32s;
-}
-
-.link-card:nth-child(7) {
-  animation-delay: 0.36s;
-}
-
-.link-card:nth-child(8) {
-  animation-delay: 0.40s;
-}
-
-.link-card:nth-child(9) {
-  animation-delay: 0.44s;
-}
-
-
-.link-card:hover {
-  background:
-    var(--panel-hover);
-
-  border-color:
-    var(--card-border-hover);
-
-  transform:
-    translateY(-1px);
-
-  box-shadow:
-    var(--shadow);
-}
-
+/* Staggered entrance */
+.link-card:nth-child(1) { animation-delay: 0.12s; }
+.link-card:nth-child(2) { animation-delay: 0.16s; }
+.link-card:nth-child(3) { animation-delay: 0.20s; }
+.link-card:nth-child(4) { animation-delay: 0.24s; }
+.link-card:nth-child(5) { animation-delay: 0.28s; }
+.link-card:nth-child(6) { animation-delay: 0.32s; }
+.link-card:nth-child(7) { animation-delay: 0.36s; }
+.link-card:nth-child(8) { animation-delay: 0.40s; }
+.link-card:nth-child(9) { animation-delay: 0.44s; }
 
 .link-card:active {
-  transform:
-    scale(0.992);
+  transform: scale(0.992);
 }
 
-
 .link-card:focus-visible {
-  outline:
-    2px solid
-    var(--accent);
-
-  outline-offset:
-    2px;
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 
@@ -503,25 +424,14 @@ button {
   object-fit: contain;
   object-position: center;
 
-  border-radius:
-    6px;
+  border-radius: 6px;
 
-  transition:
-    transform 0.2s ease;
+  transition: transform 0.2s ease;
 }
-
 
 .link-logo-avatar {
   object-fit: cover;
-
-  border-radius:
-    50%;
-}
-
-
-.link-card:hover .link-logo {
-  transform:
-    scale(1.04);
+  border-radius: 50%;
 }
 
 
@@ -534,32 +444,26 @@ button {
 
   text-align: center;
 
-  color:
-    var(--link-text);
+  color: var(--link-text);
 
-  font-size:
-    14px;
-
-  font-weight:
-    520;
-
-  letter-spacing:
-    -0.005em;
+  font-size: 14px;
+  font-weight: 520;
+  letter-spacing: -0.005em;
 
   pointer-events: none;
 }
 
 
 /* =========================================================
-   THREE DOT BUTTON
+   THREE-DOT ACTION BUTTON
 ========================================================= */
 
 .link-actions {
   position: relative;
+  z-index: 2;
 
   justify-self: end;
 }
-
 
 .link-more {
   width: 32px;
@@ -573,12 +477,9 @@ button {
   padding: 0;
 
   border: 0;
+  border-radius: 8px;
 
-  border-radius:
-    8px;
-
-  background:
-    transparent;
+  background: transparent;
 
   cursor: pointer;
 
@@ -587,33 +488,29 @@ button {
     transform 0.2s ease;
 }
 
-
 .link-more:hover {
-  background:
-    var(--accent-soft);
+  background: var(--accent-soft);
 }
-
 
 .link-more:active {
-  transform:
-    scale(0.92);
+  transform: scale(0.92);
 }
 
+.link-more:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
 
 .link-more span {
   width: 3px;
   height: 3px;
 
   display: block;
+  margin: 1.5px 0;
 
-  margin:
-    1.5px 0;
+  border-radius: 50%;
 
-  border-radius:
-    50%;
-
-  background:
-    var(--muted);
+  background: var(--muted);
 }
 
 
@@ -623,37 +520,25 @@ button {
 
 .link-menu {
   position: absolute;
-
-  top:
-    calc(100% + 8px);
-
+  top: calc(100% + 8px);
   right: 0;
-
   z-index: 200;
 
   min-width: 145px;
 
   padding: 6px;
 
-  border:
-    1px solid
-    var(--border);
+  border: 1px solid var(--border);
+  border-radius: 10px;
 
-  border-radius:
-    10px;
+  background: var(--menu-bg);
 
-  background:
-    var(--menu-bg);
-
-  box-shadow:
-    var(--menu-shadow);
+  box-shadow: var(--menu-shadow);
 
   opacity: 0;
-
   visibility: hidden;
 
-  transform:
-    translateY(6px);
+  transform: translateY(6px);
 
   transition:
     opacity 0.18s ease,
@@ -661,70 +546,52 @@ button {
     visibility 0.18s ease;
 }
 
-
 .link-menu.open {
   opacity: 1;
-
   visibility: visible;
-
-  transform:
-    translateY(0);
+  transform: translateY(0);
 }
-
 
 .link-menu button {
   width: 100%;
 
-  padding:
-    10px 11px;
+  padding: 10px 11px;
 
   border: 0;
+  border-radius: 8px;
 
-  border-radius:
-    8px;
+  background: transparent;
 
-  background:
-    transparent;
-
-  color:
-    var(--text);
+  color: var(--text);
 
   text-align: left;
-
   white-space: nowrap;
 
-  font-size:
-    12px;
+  font-size: 12px;
 
   cursor: pointer;
 
-  transition:
-    background 0.15s ease;
+  transition: background 0.15s ease;
 }
-
 
 .link-menu button:hover {
-  background:
-    var(--accent-soft);
+  background: var(--accent-soft);
 }
 
+.link-menu button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
 
-/* Dua card terakhir membuka menu ke atas */
-
+/* Open the last two menus upward */
 .link-card:nth-last-child(-n + 2) .link-menu {
   top: auto;
-
-  bottom:
-    calc(100% + 8px);
-
-  transform:
-    translateY(-6px);
+  bottom: calc(100% + 8px);
+  transform: translateY(-6px);
 }
 
-
 .link-card:nth-last-child(-n + 2) .link-menu.open {
-  transform:
-    translateY(0);
+  transform: translateY(0);
 }
 
 
@@ -739,20 +606,14 @@ button {
 
   gap: 6px;
 
-  margin-top:
-    28px;
+  margin-top: 28px;
 
-  color:
-    var(--muted);
-
-  font-size:
-    10px;
+  color: var(--muted);
+  font-size: 10px;
 }
 
-
 .footer-sep {
-  opacity:
-    0.7;
+  opacity: 0.7;
 }
 
 
@@ -762,64 +623,63 @@ button {
 
 .toast {
   position: fixed;
-
   left: 50%;
   bottom: 28px;
-
   z-index: 500;
 
-  padding:
-    10px 14px;
+  padding: 10px 14px;
 
-  border:
-    1px solid
-    var(--border);
+  border: 1px solid var(--border);
+  border-radius: 999px;
 
-  border-radius:
-    999px;
+  background: var(--panel-hover);
 
-  background:
-    var(--panel-hover);
+  color: var(--text);
 
-  color:
-    var(--text);
+  box-shadow: var(--shadow);
 
-  box-shadow:
-    var(--shadow);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
 
-  backdrop-filter:
-    blur(14px);
-
-  -webkit-backdrop-filter:
-    blur(14px);
-
-  font-size:
-    11px;
+  font-size: 11px;
 
   opacity: 0;
-
   pointer-events: none;
 
-  transform:
-    translate(
-      -50%,
-      12px
-    );
+  transform: translate(-50%, 12px);
 
   transition:
     opacity 0.25s ease,
     transform 0.25s ease;
 }
 
-
 .toast.show {
   opacity: 1;
+  transform: translate(-50%, 0);
+}
 
-  transform:
-    translate(
-      -50%,
-      0
-    );
+
+/* =========================================================
+   DESKTOP / POINTER HOVER
+========================================================= */
+
+@media (hover: hover) {
+  .link-card:hover {
+    background: var(--panel-hover);
+    border-color: var(--card-border-hover);
+
+    transform: translateY(-1px);
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .link-card:hover::after {
+    opacity: 1;
+  }
+
+  .link-card:hover .link-logo {
+    transform: scale(1.06) rotate(-1deg);
+  }
 }
 
 
@@ -830,9 +690,7 @@ button {
 @keyframes enter {
   to {
     opacity: 1;
-
-    transform:
-      translateY(0);
+    transform: translateY(0);
   }
 }
 
@@ -842,157 +700,95 @@ button {
 ========================================================= */
 
 @media (max-width: 480px) {
-
   .page {
-    width:
-      calc(100% - 24px);
-
-    padding:
-      18px
-      0
-      34px;
+    width: calc(100% - 24px);
+    padding: 18px 0 34px;
   }
-
 
   .topbar {
-    width:
-      calc(100% - 8px);
-
-    margin:
-      0 auto 22px;
+    width: calc(100% - 8px);
+    margin: 0 auto 22px;
   }
 
+  .profile {
+    margin-bottom: 26px;
+  }
 
   .avatar {
     width: 80px;
     height: 80px;
   }
 
-
-  .profile {
-    margin-bottom:
-      26px;
-  }
-
-
-  /*
-     Social card
-  */
-
   .link-card {
-    min-height:
-      66px;
-
-    grid-template-columns:
-      50px
-      1fr
-      54px;
-
-    padding:
-      0 10px;
+    min-height: 66px;
+    grid-template-columns: 50px 1fr 54px;
+    padding: 0 10px;
   }
 
-
-  /*
-     Logo
-  */
+  .link-card:active {
+    background: var(--panel-hover);
+    transform: scale(0.985);
+  }
 
   .link-logo {
     width: 32px;
     height: 32px;
   }
 
-
-  /*
-     Title
-  */
-
   .link-title {
-    font-size:
-      14px;
+    font-size: 14px;
   }
 
+  .icon-button:active {
+    transform: scale(0.92);
+  }
 
-  /*
-     Three-dot button
-
-     44x44 memberi area sentuh yang
-     jauh lebih nyaman di mobile.
-  */
-
+  /* 44x44 gives a comfortable touch target */
   .link-more {
     width: 44px;
     height: 44px;
-
-    border-radius:
-      10px;
+    border-radius: 10px;
   }
-
 
   .link-more span {
     width: 4px;
     height: 4px;
-
-    margin:
-      2px 0;
+    margin: 2px 0;
   }
-
-
-  /*
-     Popup menu
-  */
 
   .link-menu {
-    top:
-      calc(100% + 10px);
+    top: calc(100% + 10px);
+    right: -2px;
 
-    right:
-      -2px;
+    min-width: 180px;
 
-    min-width:
-      180px;
-
-    padding:
-      8px;
-
-    border-radius:
-      14px;
+    padding: 8px;
+    border-radius: 14px;
   }
 
-
   .link-menu button {
-    min-height:
-      48px;
+    min-height: 48px;
 
     display: flex;
     align-items: center;
 
-    padding:
-      0 14px;
+    padding: 0 14px;
 
-    border-radius:
-      9px;
+    border-radius: 9px;
 
-    font-size:
-      14px;
-
-    font-weight:
-      500;
+    font-size: 14px;
+    font-weight: 500;
   }
-
-
-  /*
-     Dua menu terbawah tetap buka
-     ke atas agar tidak keluar viewport.
-  */
 
   .link-card:nth-last-child(-n + 2) .link-menu {
     top: auto;
-
-    bottom:
-      calc(100% + 10px);
+    bottom: calc(100% + 10px);
   }
 
+  .profile-divider {
+    width: 54px;
+    margin-top: 18px;
+  }
 }
 
 
@@ -1001,35 +797,23 @@ button {
 ========================================================= */
 
 @media (max-width: 360px) {
-
   .page {
-    width:
-      calc(100% - 16px);
+    width: calc(100% - 16px);
   }
-
 
   .link-card {
-    grid-template-columns:
-      46px
-      1fr
-      50px;
-
-    padding:
-      0 8px;
+    grid-template-columns: 46px 1fr 50px;
+    padding: 0 8px;
   }
-
 
   .link-logo {
     width: 30px;
     height: 30px;
   }
 
-
   .link-menu {
-    min-width:
-      168px;
+    min-width: 168px;
   }
-
 }
 
 
@@ -1038,18 +822,11 @@ button {
 ========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
-
   *,
   *::before,
   *::after {
-    animation-duration:
-      0.01ms !important;
-
-    animation-iteration-count:
-      1 !important;
-
-    transition-duration:
-      0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
-
 }
