@@ -117,6 +117,7 @@ const apps = {
     description: "A public lap time archive template for Assetto Corsa. Browse and keep track of lap time records for the sim.",
     url: "https://github.com/yeftakun/ac-lapboard",
     category: "Open source template",
+    platform: "Web page · template",
     images: ["./assets/apps/lapboard-1.png", "./assets/apps/lapboard-2.png"]
   },
   gamepadtweaks: {
@@ -125,6 +126,7 @@ const apps = {
     description: "An in-game tool for tuning trigger response and vibration in Assetto Corsa, including Hall trigger deadzone fixes and haptic feedback options.",
     url: "https://www.overtake.gg/downloads/gamepad-tweaks-hall-trigger-deadzone-fix-haptic-feedback.86222/",
     category: "In-game tool",
+    platform: "Assetto Corsa · CSP mod/script",
     images: ["./assets/apps/gamepadtweaks-1.png", "./assets/apps/gamepadtweaks-2.png", "./assets/apps/gamepadtweaks-3.png", "./assets/apps/gamepadtweaks-4.png"]
   },
   displayunit: {
@@ -133,6 +135,7 @@ const apps = {
     description: "A customizable telemetry dashboard for Assetto Corsa, designed to show useful driving information on a second screen.",
     url: "https://yeftakun.github.io/ac-hud",
     category: "Desktop software / web app",
+    platform: "Windows",
     images: ["./assets/apps/displayunit-1.png", "./assets/apps/displayunit-2.png", "./assets/apps/displayunit-3.png"]
   },
   keyptz: {
@@ -141,6 +144,7 @@ const apps = {
     description: "A desktop utility that maps keyboard input to controller actions for controlling PTZ cameras in vMix.",
     url: "https://yeftakun.github.io/keyptz-desktop/",
     category: "Desktop software",
+    platform: "Windows",
     images: ["./assets/apps/keyptz-1.png", "./assets/apps/keyptz-2.png", "./assets/apps/keyptz-3.png", "./assets/apps/keyptz-4.png"]
   },
   hallconfig: {
@@ -149,6 +153,7 @@ const apps = {
     description: "A sim racing utility for configuring gamepad signal smoothing and routing.",
     url: "https://github.com/yeftakun/hall-config/releases/tag/1.3.0",
     category: "Desktop software",
+    platform: "Windows",
     images: ["./assets/apps/hallconfig-1.png"]
   }
 };
@@ -158,8 +163,11 @@ let currentApp = null;
 function setGallery(index) {
   const galleryTotal = currentApp.images.length;
   galleryIndex = (index + galleryTotal) % galleryTotal;
+  appPreview.classList.remove("changing");
+  void appPreview.offsetWidth;
   appPreview.src = currentApp.images[galleryIndex];
   appPreview.alt = `${currentApp.name} screenshot ${galleryIndex + 1} of ${galleryTotal}`;
+  appPreview.classList.add("changing");
   galleryCount.textContent = `${galleryIndex + 1} / ${galleryTotal}`;
   galleryCount.hidden = galleryTotal < 2;
   document.querySelectorAll(".gallery-control").forEach((control) => { control.hidden = galleryTotal < 2; });
@@ -174,8 +182,8 @@ appCards.forEach((card) => {
     document.getElementById("appModalTitle").textContent = app.name;
     document.getElementById("appModalDescription").textContent = app.description;
     document.querySelector(".app-category").textContent = app.category;
-    getFreeButton.href = app.url;
-    getFreeButton.removeAttribute("aria-disabled");
+    document.getElementById("appPlatform").textContent = app.platform;
+    getFreeButton.dataset.url = app.url;
     appModal.hidden = false;
     document.body.classList.add("modal-open");
     setGallery(0);
@@ -183,13 +191,23 @@ appCards.forEach((card) => {
   });
 });
 
+getFreeButton.addEventListener("click", () => {
+  const url = getFreeButton.dataset.url;
+  if (url) window.open(url, "_blank", "noopener,noreferrer");
+});
+
 document.querySelector(".gallery-prev").addEventListener("click", () => setGallery(galleryIndex - 1));
 document.querySelector(".gallery-next").addEventListener("click", () => setGallery(galleryIndex + 1));
 
 function closeAppModal() {
-  appModal.hidden = true;
-  document.body.classList.remove("modal-open");
-  modalReturnFocus?.focus();
+  if (appModal.hidden || appModal.classList.contains("closing")) return;
+  appModal.classList.add("closing");
+  appModalDialog.addEventListener("animationend", () => {
+    appModal.hidden = true;
+    appModal.classList.remove("closing");
+    document.body.classList.remove("modal-open");
+    modalReturnFocus?.focus();
+  }, { once: true });
 }
 
 document.querySelector(".app-modal-close").addEventListener("click", closeAppModal);
@@ -202,7 +220,7 @@ appModal.addEventListener("keydown", (event) => {
     closeAppModal();
   }
   if (event.key === "Tab") {
-    const focusables = [...appModal.querySelectorAll('button:not(:disabled), a[href]:not([aria-disabled="true"])')];
+    const focusables = [...appModal.querySelectorAll('button:not(:disabled), a[href]')];
     if (focusables.length === 1) { event.preventDefault(); focusables[0].focus(); return; }
     const first = focusables[0], last = focusables[focusables.length - 1];
     if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }

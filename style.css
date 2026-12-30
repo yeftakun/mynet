@@ -494,27 +494,40 @@ button {
 }
 
 .app-card:hover { background: var(--panel-hover); border-color: var(--card-border-hover); transform: translateY(-1px); }
-.app-icon-placeholder { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 11px; background: var(--accent-soft); color: var(--accent); font-size: 10px; font-weight: 750; letter-spacing: .04em; }
+.app-icon { width: 44px; height: 44px; display: block; border: 1px solid var(--card-border); border-radius: 11px; background: var(--panel); object-fit: cover; }
 .app-card-copy { display: grid; gap: 4px; }
 .app-card-copy strong { font-size: 14px; }
 .app-card-copy > span { color: var(--muted); font-size: 12px; }
 .app-card-arrow { color: var(--accent); font-size: 20px; text-align: right; }
 
 .app-modal-backdrop[hidden] { display: none; }
-.app-modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.62); backdrop-filter: blur(5px); }
-.app-modal { position: relative; width: min(100%, 560px); max-height: min(86vh, 760px); overflow-y: auto; border: 1px solid var(--card-border-hover); border-radius: 18px; background: var(--bg); color: var(--text); box-shadow: 0 24px 80px rgba(0,0,0,.35); }
-.app-modal-close { position: absolute; z-index: 2; top: 12px; right: 12px; width: 36px; height: 36px; border: 1px solid var(--card-border); border-radius: 50%; background: var(--panel); color: var(--text); font-size: 24px; line-height: 1; cursor: pointer; }
-.app-gallery { position: relative; padding: 18px 48px 34px; }
+.app-modal-backdrop { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.62); backdrop-filter: blur(5px); animation: backdrop-in .2s ease both; }
+.app-modal { position: relative; width: min(100%, 560px); max-height: min(86vh, 760px); overflow-y: auto; border: 1px solid var(--card-border-hover); border-radius: 18px; background: var(--bg); color: var(--text); box-shadow: 0 24px 80px rgba(0,0,0,.35); animation: modal-in .26s cubic-bezier(.2,.75,.25,1) both; }
+.app-modal-backdrop.closing { animation: backdrop-out .16s ease both; }
+.app-modal-backdrop.closing .app-modal { animation: modal-out .16s ease both; }
+@keyframes backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes backdrop-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(14px) scale(.975); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes modal-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
+@keyframes gallery-crossfade { from { opacity: .35; transform: scale(.99); } to { opacity: 1; transform: scale(1); } }
+.app-preview.changing { animation: gallery-crossfade .22s ease both; }
+.app-modal-header { height: 52px; display: flex; align-items: center; justify-content: flex-end; padding: 0 16px; }
+.app-modal-close { width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 1px solid var(--card-border); border-radius: 50%; background: var(--panel); color: var(--text); font-size: 24px; line-height: 1; cursor: pointer; transition: background .18s ease, border-color .18s ease; }
+.app-modal-close:hover { background: var(--panel-hover); border-color: var(--card-border-hover); }
+.app-gallery { position: relative; padding: 0 48px 34px; }
 .app-preview { width: 100%; aspect-ratio: 16 / 9; display: block; border: 1px solid var(--card-border); border-radius: 12px; background: var(--panel); object-fit: contain; }
 .gallery-control { position: absolute; top: 50%; width: 34px; height: 34px; border: 1px solid var(--card-border); border-radius: 50%; background: var(--panel); color: var(--text); font-size: 24px; line-height: 1; cursor: pointer; transform: translateY(-50%); }
 .gallery-prev { left: 8px; } .gallery-next { right: 8px; }
 .gallery-count { position: absolute; bottom: 10px; left: 50%; color: var(--muted); font-size: 11px; transform: translateX(-50%); }
 .app-modal-info { padding: 0 24px 24px; }
+.app-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .app-category { color: var(--accent); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; }
+.app-platform { padding: 4px 8px; border: 1px solid var(--card-border); border-radius: 999px; color: var(--muted); font-size: 11px; }
 .app-modal-info h2 { margin: 6px 0 8px; font-size: 22px; }
 .app-modal-info p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
-.get-free-button { min-height: 46px; display: grid; place-items: center; margin-top: 20px; border-radius: 10px; background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none; }
-.get-free-button[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+.get-free-button { width: 100%; min-height: 46px; display: grid; place-items: center; margin-top: 20px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; box-shadow: 0 5px 14px var(--accent-soft); transition: transform .18s ease, box-shadow .18s ease, filter .18s ease; }
+.get-free-button:hover { transform: translateY(-2px); box-shadow: 0 8px 20px var(--accent-soft); filter: brightness(1.06); }
+.get-free-button:active { transform: translateY(0) scale(.985); box-shadow: 0 2px 7px var(--accent-soft); }
 body.modal-open { overflow: hidden; }
 
 .link-card {
@@ -888,7 +901,7 @@ body.modal-open { overflow: hidden; }
 @media (max-width: 480px) {
   .app-modal-backdrop { padding: 12px; }
   .app-modal { max-height: 90vh; border-radius: 15px; }
-  .app-gallery { padding: 14px 42px 32px; }
+  .app-gallery { padding: 0 42px 32px; }
   .app-modal-info { padding: 0 18px 20px; }
 }
 
