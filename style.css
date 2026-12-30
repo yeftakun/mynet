@@ -346,6 +346,7 @@ button {
   justify-content: center;
   gap: 5px;
   padding: 0 18px;
+  transform: translateY(2px) translateX(-5px);
 }
 
 .support-kofi {
