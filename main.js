@@ -53,95 +53,35 @@ shareButton.addEventListener("click", async () => {
 linkCards.forEach((card) => {
   const url = card.dataset.url;
   const title = card.dataset.title;
-  const moreButton = card.querySelector(".link-more");
-  const menu = card.querySelector(".link-menu");
-  const menuButtons = menu.querySelectorAll("button");
+  const copyButton = card.querySelector('[data-action="copy"]');
 
-  card.addEventListener("click", () => {
+  card.addEventListener("click", (event) => {
+    if (event.target.closest(".link-copy")) return;
     openLink(url);
   });
 
   card.addEventListener("keydown", (event) => {
+    if (event.target.closest(".link-copy")) return;
     if (event.key === "Enter" || event.key === " ") {
       event.preventDefault();
       openLink(url);
     }
   });
 
-  moreButton.addEventListener("click", (event) => {
+  copyButton.addEventListener("click", async (event) => {
     event.stopPropagation();
 
-    const isOpen = menu.classList.contains("open");
-    closeAllMenus();
-
-    if (!isOpen) {
-      menu.classList.add("open");
+    try {
+      await navigator.clipboard.writeText(url);
+      showToast(`${title} link copied`);
+    } catch (error) {
+      console.log(error);
     }
   });
-
-  menu.addEventListener("click", (event) => {
-    event.stopPropagation();
-  });
-
-  menuButtons.forEach((button) => {
-    button.addEventListener("click", async (event) => {
-      event.stopPropagation();
-
-      const action = button.dataset.action;
-
-      if (action === "open") {
-        openLink(url);
-      }
-
-      if (action === "copy") {
-        try {
-          await navigator.clipboard.writeText(url);
-          showToast(`${title} link copied`);
-        } catch (error) {
-          console.log(error);
-        }
-      }
-
-      if (action === "share") {
-        try {
-          if (navigator.share) {
-            await navigator.share({
-              title,
-              text: `Check out my ${title}`,
-              url
-            });
-          } else {
-            await navigator.clipboard.writeText(url);
-            showToast(`${title} link copied`);
-          }
-        } catch (error) {
-          console.log(error);
-        }
-      }
-
-      closeAllMenus();
-    });
-  });
-});
-
-document.addEventListener("click", () => {
-  closeAllMenus();
-});
-
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") {
-    closeAllMenus();
-  }
 });
 
 function openLink(url) {
   window.open(url, "_blank", "noopener,noreferrer");
-}
-
-function closeAllMenus() {
-  document.querySelectorAll(".link-menu").forEach((menu) => {
-    menu.classList.remove("open");
-  });
 }
 
 let toastTimeout;
