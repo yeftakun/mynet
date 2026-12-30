@@ -197,6 +197,12 @@
       <!-- <p class="bio-sub">( +62 ) 812-xxxx-xxxx · yourmail@gmail.com</p> -->
     </section>
 
+    <div class="content-switcher" role="tablist" aria-label="Main sections">
+      <button class="section-tab active" id="linksTab" type="button" role="tab" aria-selected="true" aria-controls="linksPanel" tabindex="0">Links</button>
+      <button class="section-tab" id="appsTab" type="button" role="tab" aria-selected="false" aria-controls="appsPanel" tabindex="-1">Apps</button>
+    </div>
+
+    <section class="tab-panel active" id="linksPanel" role="tabpanel" aria-labelledby="linksTab">
     <nav class="links" aria-label="Social links">
 
       <!-- ME -->
@@ -444,6 +450,35 @@
 
 
     </nav>
+    </section>
+
+    <section class="tab-panel apps-panel" id="appsPanel" role="tabpanel" aria-labelledby="appsTab" hidden>
+      <button class="app-card" type="button" data-app-id="lapboard">
+        <span class="app-icon-placeholder" aria-hidden="true">AC</span>
+        <span class="app-card-copy"><strong>Assetto Corsa Lap Board</strong><span>Public lap time archive for Assetto Corsa.</span></span>
+        <span class="app-card-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="app-card" type="button" data-app-id="gamepadtweaks">
+        <span class="app-icon-placeholder" aria-hidden="true">GT</span>
+        <span class="app-card-copy"><strong>GamepadTweaks</strong><span>Trigger response and vibration tuning for Assetto Corsa.</span></span>
+        <span class="app-card-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="app-card" type="button" data-app-id="displayunit">
+        <span class="app-icon-placeholder" aria-hidden="true">DU</span>
+        <span class="app-card-copy"><strong>AC Display Unit</strong><span>A customizable telemetry dashboard for a second screen.</span></span>
+        <span class="app-card-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="app-card" type="button" data-app-id="keyptz">
+        <span class="app-icon-placeholder" aria-hidden="true">PTZ</span>
+        <span class="app-card-copy"><strong>keyPTZ-desktop</strong><span>Keyboard-to-controller mapping for PTZ camera control in vMix.</span></span>
+        <span class="app-card-arrow" aria-hidden="true">↗</span>
+      </button>
+      <button class="app-card" type="button" data-app-id="hallconfig">
+        <span class="app-icon-placeholder" aria-hidden="true">HC</span>
+        <span class="app-card-copy"><strong>Hall Config</strong><span>Gamepad signal smoothing and routing for sim racing.</span></span>
+        <span class="app-card-arrow" aria-hidden="true">↗</span>
+      </button>
+    </section>
 
     <footer class="footer">
       <span>Yefta</span>
@@ -452,6 +487,25 @@
     </footer>
 
   </main>
+
+
+  <div class="app-modal-backdrop" id="appModal" hidden>
+    <section class="app-modal" role="dialog" aria-modal="true" aria-labelledby="appModalTitle" aria-describedby="appModalDescription" tabindex="-1">
+      <button class="app-modal-close" type="button" aria-label="Close app details">×</button>
+      <div class="app-gallery" aria-label="App screenshots">
+        <button class="gallery-control gallery-prev" type="button" aria-label="Previous image">‹</button>
+        <img class="app-preview" id="appPreview" src="" alt="App screenshot" />
+        <button class="gallery-control gallery-next" type="button" aria-label="Next image">›</button>
+        <span class="gallery-count" id="galleryCount" aria-live="polite">1 / 3</span>
+      </div>
+      <div class="app-modal-info">
+        <span class="app-category">Aplikasi</span>
+        <h2 id="appModalTitle">Nama Aplikasi</h2>
+        <p id="appModalDescription">Tulis deskripsi singkat tentang fungsi aplikasi, manfaatnya, dan siapa yang cocok menggunakannya. Ganti konten template ini dengan detail aplikasimu.</p>
+        <a class="get-free-button" href="#" aria-disabled="true" id="getFreeButton">Get Free</a>
+      </div>
+    </section>
+  </div>
 
   <div class="toast" id="toast">Link copied</div>
 
