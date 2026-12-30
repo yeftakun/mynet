@@ -29,6 +29,8 @@
   --glow-bottom: rgba(180, 170, 150, 0.05);
   --avatar-halo: rgba(101, 116, 217, 0.04);
   --card-sheen: rgba(101, 116, 217, 0.035);
+  --bubble-stroke: rgba(35, 35, 35, 0.2);
+  --bubble-shadow: 0 4px 10px rgba(30, 30, 30, 0.18);
   --noise-opacity: 0.018;
 }
 
@@ -59,6 +61,8 @@ html[data-theme="dark"] {
   --glow-bottom: rgba(80, 90, 150, 0.035);
   --avatar-halo: rgba(130, 144, 232, 0.055);
   --card-sheen: rgba(130, 144, 232, 0.035);
+  --bubble-stroke: rgba(255, 255, 255, 0.11);
+  --bubble-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
 }
 
 
@@ -239,12 +243,20 @@ button {
   animation: enter 0.6s 0.08s ease forwards;
 }
 
+.profile-avatar-wrap {
+  position: relative;
+  z-index: 5;
+  width: 88px;
+  height: 88px;
+  margin: 0 auto 18px;
+}
+
 .avatar {
   width: 88px;
   height: 88px;
 
   display: block;
-  margin: 0 auto 18px;
+  margin: 0;
 
   object-fit: cover;
 
@@ -254,6 +266,96 @@ button {
   box-shadow:
     0 0 0 5px var(--avatar-halo),
     var(--shadow);
+}
+
+.support-bubble {
+  position: absolute;
+  z-index: 6;
+  display: grid;
+  place-items: center;
+  color: var(--link-text);
+  text-decoration: none;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.support-bubble:hover,
+.support-bubble:focus-visible {
+  transform: translateY(-2px) scale(1.025);
+  filter: drop-shadow(0 5px 10px rgba(0, 0, 0, 0.18));
+}
+
+.support-bubble:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 16px;
+}
+
+.bubble-shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(var(--bubble-shadow));
+}
+
+.bubble-shape path {
+  fill: var(--panel);
+  stroke: var(--bubble-stroke);
+  stroke-width: 1.4;
+  stroke-linejoin: round;
+  transition: fill 0.2s ease, stroke 0.2s ease;
+}
+
+.support-bubble:hover .bubble-shape path,
+.support-bubble:focus-visible .bubble-shape path {
+  fill: var(--panel-hover);
+  stroke: var(--accent);
+}
+
+.bubble-copy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 0 16px 2px 20px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.bubble-copy > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.bubble-copy img {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+}
+
+.bubble-copy-single {
+  flex-direction: row;
+  gap: 5px;
+  padding: 0 18px 0 15px;
+}
+
+.support-kofi {
+  top: -16px;
+  right: -132px;
+  width: 142px;
+  height: 62px;
+}
+
+.support-trakteer {
+  bottom: -8px;
+  left: -124px;
+  width: 130px;
+  height: 54px;
 }
 
 .profile h1 {
@@ -468,6 +570,26 @@ button {
   justify-self: end;
 }
 
+.link-actions::before {
+  content: "↗";
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 5px);
+  color: var(--accent);
+  font-size: 16px;
+  line-height: 1;
+  opacity: 0;
+  transform: translateY(-45%) translateX(-3px);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+
+.link-card:hover .link-actions::before,
+.link-card:focus-visible .link-actions::before {
+  opacity: 1;
+  transform: translateY(-45%) translateX(0);
+}
+
 .link-copy {
   width: 36px;
   height: 36px;
@@ -626,10 +748,16 @@ button {
     margin-bottom: 26px;
   }
 
+  .profile-avatar-wrap {
+    width: 80px;
+    height: 80px;
+  }
+
   .avatar {
     width: 80px;
     height: 80px;
   }
+
 
   .link-card {
     min-height: 66px;
