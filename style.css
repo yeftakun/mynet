@@ -317,13 +317,16 @@ button {
   position: relative;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 2px;
-  padding: 0 16px 2px 20px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 15px 2px;
   font-size: 11px;
   font-weight: 600;
   line-height: 1.2;
   white-space: nowrap;
+  transform: translateY(-3px)
 }
 
 .bubble-copy > span {
@@ -340,15 +343,16 @@ button {
 
 .bubble-copy-single {
   flex-direction: row;
+  justify-content: center;
   gap: 5px;
-  padding: 0 18px 0 15px;
+  padding: 0 18px;
 }
 
 .support-kofi {
-  top: -16px;
-  right: -132px;
-  width: 142px;
-  height: 62px;
+  top: -22px;
+  right: -122px;
+  width: 124px;
+  height: 64px;
 }
 
 .support-trakteer {
